@@ -1,0 +1,40 @@
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- PostgreSQL driver -->
+        <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+
+        <!-- Twoja baza -->
+        <property name="hibernate.connection.url">
+            jdbc:postgresql://localhost:5432/helpdesk
+        </property>
+
+        <!-- Login postgres -->
+        <property name="hibernate.connection.username">postgres</property>
+
+        <!-- TU WPISZ HASŁO KTÓRE USTAWIŁEŚ W PGADMIN -->
+        <property name="hibernate.connection.password">1234</property>
+
+        <!-- Dialekt PostgreSQL -->
+        <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+
+        <!-- Automatyczne tworzenie tabel -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Pokazuj SQL w konsoli -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Timezone -->
+        <property name="hibernate.jdbc.time_zone">UTC</property>
+
+        <!-- Mapowane encje -->
+        <mapping class="entity.Ticket"/>
+        <mapping class="entity.User"/>
+
+    </session-factory>
+</hibernate-configuration>
